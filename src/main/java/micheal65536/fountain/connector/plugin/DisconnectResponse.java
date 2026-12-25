@@ -28,11 +28,13 @@ public final class DisconnectResponse {
 	public final List<UUID> rewardedTokens;
 	public final List<String> brokenBlocks;
 	public final boolean hasDied;
+	public final int mobsKilledXp;
+	public final int boostBonusXp;
 
 	public DisconnectResponse() {
 		this(null, null, null, null, null, null, null,
 				Collections.emptyList(), Collections.emptyMap(), Collections.emptyList(),
-				6, Collections.emptyList(), Collections.emptyList(), false);
+				6, Collections.emptyList(), Collections.emptyList(), false, 0, 0);
 	}
 
 	public DisconnectResponse(
@@ -50,6 +52,29 @@ public final class DisconnectResponse {
 			@Nullable List<UUID> rewardedTokens,
 			@Nullable List<String> brokenBlocks,
 			boolean hasDied) {
+		this(buildplatesStreamVersion, challengesStreamVersion, profilesStreamVersion,
+				craftingStreamVersion, inventoryStreamVersion, smeltingStreamVersion, tokensStreamVersion,
+				rewardSummary, collectedItems, adventureChestRewards, adventureChestRarity,
+				rewardedTokens, brokenBlocks, hasDied, 0, 0);
+	}
+
+	public DisconnectResponse(
+			@Nullable Long buildplatesStreamVersion,
+			@Nullable Long challengesStreamVersion,
+			@Nullable Long profilesStreamVersion,
+			@Nullable Long craftingStreamVersion,
+			@Nullable Long inventoryStreamVersion,
+			@Nullable Long smeltingStreamVersion,
+			@Nullable Long tokensStreamVersion,
+			@Nullable List<RewardSummaryItem> rewardSummary,
+			@Nullable Map<UUID, Integer> collectedItems,
+			@Nullable List<ChestRewardItem> adventureChestRewards,
+			int adventureChestRarity,
+			@Nullable List<UUID> rewardedTokens,
+			@Nullable List<String> brokenBlocks,
+			boolean hasDied,
+			int mobsKilledXp,
+			int boostBonusXp) {
 		this.buildplatesStreamVersion = buildplatesStreamVersion;
 		this.challengesStreamVersion = challengesStreamVersion;
 		this.profilesStreamVersion = profilesStreamVersion;
@@ -64,5 +89,7 @@ public final class DisconnectResponse {
 		this.rewardedTokens = rewardedTokens != null ? rewardedTokens : Collections.emptyList();
 		this.brokenBlocks = brokenBlocks != null ? brokenBlocks : Collections.emptyList();
 		this.hasDied = hasDied;
+		this.mobsKilledXp = mobsKilledXp;
+		this.boostBonusXp = boostBonusXp;
 	}
 }
