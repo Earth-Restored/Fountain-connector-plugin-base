@@ -5,9 +5,15 @@ import org.jetbrains.annotations.NotNull;
 public final class PlayerLoginInfo {
 	@NotNull
 	public final String uuid;
-	// TODO: should have join code here as well
+	@NotNull
+	public final String joinCode;
 
 	public PlayerLoginInfo(@NotNull String uuid) {
+		this(uuid, "");
+	}
+
+	public PlayerLoginInfo(@NotNull String uuid, @NotNull String joinCode) {
 		this.uuid = uuid;
+		this.joinCode = joinCode;
 	}
 }
