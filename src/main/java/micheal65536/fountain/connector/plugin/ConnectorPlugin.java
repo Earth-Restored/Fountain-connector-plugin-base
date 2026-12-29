@@ -1,11 +1,17 @@
 package micheal65536.fountain.connector.plugin;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public interface ConnectorPlugin {
 	void init(@NotNull String arg, @NotNull Logger logger) throws ConnectorPluginException;
 
 	void shutdown() throws ConnectorPluginException;
+
+	@Nullable
+	default String getAuthPublicKey() throws ConnectorPluginException {
+		return null;
+	}
 
 	boolean onPlayerConnected(@NotNull PlayerLoginInfo playerLoginInfo) throws ConnectorPluginException;
 
